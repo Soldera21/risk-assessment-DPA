@@ -1,0 +1,117 @@
+\chapter{Scenario}
+
+This chapter presents the case study that will be analyzed through the exercises.
+
+\section*{Business Context: Ransomware Attack on the ERP system}
+\vspace{-0.8em}
+
+The scenario consists in a private Italian company in the industrial sector. The organization is a medium-sized enterprise with 220 employees and it generates approximately 42M $\text{\euro}$ in annual revenue. The company has an on-premise ERP system, that coordinates production planning, logistics and financial management. Since it has a central operational role, the disruption of this ERP system would impact manufacturing continuity and the overall company's activities.
+
+\section*{Company Details}
+\vspace{-0.8em}
+
+\begin{table}[!h]
+    \begin{tabular}{|l|l|}
+        \hline
+        \textbf{Attribute} & \textbf{Information} \\
+        \hline
+        Employees & 220 \\
+        Annual Revenue & 42,000,000 $\text{\euro}$  \\
+        Working Days per Year & 256 \\
+        Daily Production Value & 164,000 $\text{\euro}$  \\
+        Critical Asset Name & ERP System (On-premise) \\
+        Recovery Time Estimate & 14 days (based on dwell time + restoration) \\
+        Sensitive Data Subjects & 500 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section*{Criticality of the Asset}
+\vspace{-0.8em}
+
+The SAP ERP system is considered business-critical because it coordinates 3 production lines operating 24/5, manages contracts with 15 key customers in the automotive and aerospace sectors, processes GDPR-sensitive data related to internal personnel and business clients and stores the Intellectual Property associated with the company's production processes.
+
+\section*{Technical and Organizational Vulnerabilities}
+\vspace{-0.8em}
+
+At the moment of the attack, the following vulnerabilities are present. They can potentially amplify the effect of the incident.
+\begin{itemize}
+    \item \textbf{Patching:} 6 months of not applied critical patches (CVEs with CVSS 8.5+).
+    \item \textbf{Access:} Exposed RDP for remote support to public Internet.
+    \item \textbf{Network:} Insufficient network segmentation because the ERP is reachable from user workstations.
+    \item \textbf{Incident Response:} Absence of formal Incident Response plan and of Security Operations team.
+    \item \textbf{Untrained personnel:} Rare phishing simulations and absence of security awareness training. An initial phishing test revealed that 2\% of attempts result in a successful credential leakage or payload execution.
+\end{itemize}
+
+\section*{Existing Security Controls}
+\vspace{-0.8em}
+
+These are all the implemented controls by the organization at the moment of the incident. They should mitigates the effects of the attack.
+\begin{itemize}
+    \item \textbf{Email Security:} Basic spam filtering and absence of advanced anti-phishing.
+    \item \textbf{Endpoint Protection:} Traditional antivirus that detects malware by comparing known threat patterns rather than using modern techniques; absence of EDR (Endpoint Detection and Response) solution.
+    \item \textbf{Network Monitoring:} Basic firewall rules, limited logging, no SIEM or active threat detection.
+    \item \textbf{Backup:} Basic incremental backups and restore procedures never tested.
+    \item \textbf{Cyber Insurance:} Small and Medium sized policy with 500,000 $\text{\euro}$ coverage limit and 50,000 $\text{\euro}$ retention. The insurance covers the 60\% of secondary losses (fines and legal costs) while primary operational losses are not covered.
+\end{itemize}
+
+\section*{Threat Profile}
+\vspace{-0.8em}
+
+The threat actor that we are analyzing in this scenario is a Ransomware-as-a-Service (RaaS) group targeting Italian Small and Medium Enterprises. In this phishing campaign they are delivering ransomware payloads to targets.
+
+\subsection*{Threat Characteristics}
+\vspace{-0.8em}
+
+These are all the characteristics of the threat actor. Some decisions during the risk assessment could be taken also based on this information.
+\begin{itemize}
+    \item \textbf{Source:} Adversarial.
+    \item \textbf{Capability:} High because of use of automation, 0-day vulnerabilities or known exploits and large-scale campaigns.
+    \item \textbf{Intent:} Financial gain.
+    \item \textbf{Tactics:} Reconnaissance via LinkedIn and phishing to employees' email address.
+    \item \textbf{Dwell Time:} Average 12 days before encryption.
+    \item \textbf{Ransom Demand:} Typically 2-5\% of annual revenue.
+    \item \textbf{Targeting:} Persistent attacks with 2-3 phishing attempts per week (approx 130/year) through automated campaigns.
+\end{itemize}
+
+\section*{Operational Risk and Impact Analysis}
+\vspace{-0.8em}
+
+Here the potential financial and operational consequences are described in different sections, to highlight the several types of losses which are needed to provide a comprehensive profile.
+
+\subsection*{Productivity Loss}
+\vspace{-0.8em}
+
+ERP downtime stops all the 3 production lines. Each day of downtime costs approximately 164,000 $\text{\euro}$ in lost production. Estimates use 5 days of effective production loss.
+
+\subsection*{Response Costs}
+\vspace{-0.8em}
+
+The response cost can be estimated as the sum of:
+\begin{itemize}
+    \item External cyber forensics team (60,000 $\text{\euro}$).
+    \item Incident response consultants for containment and remediation (50,000 $\text{\euro}$).
+    \item Legal team for breach notification and legislation compliance (40,000 $\text{\euro}$).
+\end{itemize}
+
+\subsection*{Recovery Costs}
+\vspace{-0.8em}
+
+The recovery cost can be estimated as the sum of:
+\begin{itemize}
+    \item ERP system and data restoration from untested backups (120,000 $\text{\euro}$).
+    \item Replacement of compromised servers and hardware (50,000 $\text{\euro}$).
+    \item Emergency software licenses and security patches (30,000 $\text{\euro}$).
+\end{itemize}
+
+\subsection*{Secondary Impacts: Competitive, Regulatory and Reputational}
+\vspace{-0.8em}
+
+Together with direct operational losses, the incident generates also secondary impacts. Among them, there are usually damages to the company's reputation, legal penalties and fines and loss of trust from clients.
+
+The production stop affects two large automotive contracts, each valued at 2.8M $\text{\euro}$. While one client is expected to tolerate the delay without consequences, the second client operates under a stricter SLA and is considered "at-risk", with an estimated 15\% probability of contract cancellation in case of delay. 
+
+Since the incident involves 500 data subjects, also GDPR breach procedures are applied. The estimated expenses are about 200,000 $\text{\euro}$ administrative penalty and 50,000 $\text{\euro}$ in legal settlements with affected individuals.
+
+The company estimates 190,000 $\text{\euro}$ in reputational damage. It includes 189,000 $\text{\euro}$ in lost revenue due to a 4.5\% customer churn rate (in general percentage of customers who stop doing business with a company during a specific period of time), as well as additional public relations and communication costs.
+

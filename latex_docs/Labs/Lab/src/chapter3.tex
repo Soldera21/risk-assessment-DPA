@@ -1,0 +1,114 @@
+\chapter{Theoretical Introduction}
+
+\section{Objectives of Risk Management}
+Risk management is a comprehensive and strategic discipline that serves as the immune system of an organization. While the core definition involves identifying, assessing and controlling threats to an organization's capital and earnings, the modern objectives of risk management extend much deeper. These threats are dynamic and the goal of managing them is to thrive in an uncertain environment.
+
+\noindent Among the main goals of a risk management framework, there are:
+\begin{enumerate}
+    \item \textbf{Ensure Business Continuity} \\
+    Organizations must ensure they have the capacity to face disruptions without collapsing. Resilience is about preparing for high impact and low probability events, to ensure minimal downtime and continuity of critical functions. The objective of disaster recovery is to establish protocols for fast recovery, minimizing time to return to operational status. The assets to be protected are typically both tangible assets (property, inventory, cash) and intangible assets (brand reputation, intellectual property).
+    \item \textbf{Enhancing Decision-Making and Strategic Planning} \\
+    Risk management transforms uncertainty into a reasoned value that can be used for decision making. One of its key objectives is to provide leadership with a realistic view of the future, allowing for more confident decision-making. By assessing risks, administrative personnel can rely on probability and impact analysis to take data-driven choices. Organizations can evaluate whether a potential profit is worth the risk required to achieve it. This prevents development of high-revenue projects that have a disproportionate chance of catastrophic failure. Strategic alignment ensures that the risks the company takes are aligned with its "Risk Appetite", the amount of risk the organization is willing to accept in pursuit of its value.
+    \item \textbf{Optimizing Capital and Resource Allocation} \\
+    A primary objective of risk management is to ensure that time, money and manpower are not wasted on threats that are unlikely to happen or would have a negligible impact. Prioritization helps leaders distinguish between "noise" and "critical threats", ensuring that the budget for mitigation is spent on the highest-priority risks. Understanding their risk profile, companies can avoid wasting money on useless coverage or leaving themselves exposed. Risk management helps also stabilizing financial performance, which makes the organization more attractive to investors and lenders.
+    \item \textbf{Compliance, Legal and Regulatory Adherence} \\
+    In an increasingly regulated global market, a major objective is simply staying out of legal trouble. Non-compliance can lead to massive fines, jail for executives and operational shutdowns. Ethical governance ensures the organization operates ethically, avoiding scandals that could make the company be untrusted by customers and stakeholders.
+    \item \textbf{Opportunity Management} \\
+    A sophisticated objective of risk management is not just to prevent bad things from happening, but to define the risk appetite of the company. A company that manages risk better than its competitors can create competitive advantage and move faster and more aggressively. For example, entering a volatile emerging market is a risk, but, with a strong management framework, a company can enter that market safely while competitors stay away. Innovation requires failure and to permit this, in the risk management process we can create sandboxes where small failures are acceptable and contained, encouraging teams to experiment without creating massive failures and avoid useless risk.
+\end{enumerate}
+
+\noindent This hands-on laboratory targets two risk assessment frameworks: NIST SP 800-30 Rev1 and OpenFAIR.
+
+\section{NIST SP 800-30 (Qualitative)}
+To understand NIST 800-30 Rev1, one must first understand that risk is not isolated to a single device; it permeates the organization. The standard mandates that risk assessments is conducted across three distinct tiers to ensure a complete defense:
+
+\begin{itemize}
+    \item \textbf{Tier 1 (Organization Level):} Assessments here focus on governance, high-level mission goals and the organization's overall risk tolerance. Risks analyzed at this level often includes systemic weaknesses or widespread compliance failures.
+    \item \textbf{Tier 2 (Mission/Business Process Level):} This tier fills the gap between strategy and execution. The assessments focus on specific workflows (e.g. payroll processing) and they evaluate risk in the enterprise architecture and supply chain.
+    \item \textbf{Tier 3 (Information System Level):} This is the tactical level where most technical assessments occur since it focuses on the specific hardware, software and environments that the company is using. Tier 3 assessments feed data up to Tiers 1 and 2, while inheriting risk constraints from above.
+\end{itemize}
+
+According to the standard, risk is not a simple feeling; it is a derived function. NIST 800-30 Rev1 defines risk as a measure of how much an entity is threatened by a potential circumstance or event. To calculate this, the methodology requires the analysis of distinct risk factors. \textbf{Threat Sources} are the entities creating the risk. This includes adversarial sources (hackers, insiders with specific intent/capability) and non-adversarial sources (natural disasters, structural failures, human errors). \textbf{Threat Events} are the specific actions (e.g. phishing attack, SQL injection, hurricane) that a threat source initiates. \textbf{Vulnerabilities} are the weaknesses in the system, security procedures or internal controls that can be exploited. \textbf{Predisposing Conditions} are conditions that exist within the environment (e.g. a facility located in a flood zone or a stand-alone system with no internet access) that increase or decrease the likelihood of a threat event occurring, independently from specific vulnerabilities. \textbf{Impact} is the magnitude of harm that can be caused from the consequences of unauthorized disclosure, modification or loss of information. \\
+The execution of a risk assessment follows a linear and iterative four-step process summarized in \autoref{fig:nist_risk}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/nist_rap.png}
+    \caption{NIST Risk Assessment Process}
+    \label{fig:nist_risk}
+\end{figure}
+
+\subsection{Step 1: Preparing for the Assessment}
+Before doing anything, the organization must establish the context. This step is derived from the "Risk Framing" activities in NIST SP 800-39. First we define the type of system or vulnerability we are assessing. The scope can be for example some specific business unit, time frame or technology assets and it defines the boundary. Then the team must document constraints (e.g. resources, time, expertise) and assumptions. This ensures the assessment is reproducible. Finally the team selects if the assessment will be quantitative (using mathematical values and probabilities), qualitative (using scales like Low/Moderate/High) or semi-quantitative (using bins like 0-10, 11-20). This decision dictates the data required.
+
+\subsection{Step 2: Conducting the Assessment}
+This is the operational core of the standard, broken down into six specific tasks. This is what we will see in the guided analysis sections. The team determines if they are facing nation-states, hacktivists or internal errors. For adversarial threats, you must assess their capability, intent and targeting. Then they map the sources to specific TTPs (Tactics, Techniques and Procedures) to identify threats. Use automated scanners, penetration tests and architectural reviews to find weaknesses, vulnerabilities and conditions that the identified threat events could exploit. Likelihood is estimated in a two-part calculation. First, what is the probability that the threat will be initiated (adversarial) or occur (accidental)? Second, if it occurs, what is the probability it will successfully exploit the vulnerability? These combine to form the overall likelihood. Impact depends on if the threat succeeds, what is the damage to Confidentiality, Integrity and Availability. Impact is measured against organizational missions, assets, individuals and the Nation. Finally, combine Likelihood and Impact (typically using a Risk Matrix) to derive the final Risk Level.
+
+\subsection{Step 3: Communicating Results}
+The objective of the assessment is to share risk information with the management board to support decision-making. The Risk Assessment Report (RAR) is the primary artifact. It should contain a summary with detailed appendices (Threat/Vuln tables) for technical staff. Results should be shared across Tiers. For instance, a systemic vulnerability found in one system (Tier 3) should be communicated up to Tier 1 as it may affect the entire organization.
+
+\subsection{Step 4: Maintaining the Assessment}
+Risk is dynamic. A system considered "Low Risk" today may become "High Risk" tomorrow due to a new exploit. Organizations must implement continuous monitoring for risk factors (new threats, changes in technology, changes in business processes) on an ongoing basis. Then assessments must be updated when significant changes occur, such as a major software upgrade, a change in the threat landscape or a security incident.
+
+
+\section{OpenFAIR (Quantitative)}
+\subsection{Strategic Context}
+
+OpenFAIR (Factor Analysis of Information Risk) is an international standard for risk assessment, standardized under ISO/IEC 33030 (O-RT). The output of the OpenFAIR analysis is the \textbf{Annual Loss Expectancy (ALE)} distribution, which represents the expected monetary loss per year with respect to the pre-defined risk scenario. The main difference with NIST SP 800-30 Rev1 is the OpenFAIR quantitative approach, which express the result as a monetary value and not only as a qualitative attribute.
+
+This model is useful especially when the board requires the risk expressed in monetary terms, instead of with general qualitative ranges; it is useful to understand the range of probable outcomes, such as the best case, the most likely and the worst one. It is also fundamental during the evaluation of the security controls, to measure how certain mitigations could reduce the loss exposure.
+
+\subsection{Analytical Flow}
+
+In OpenFAIR risk is thought as:
+
+\[
+\text{Risk} = \text{How Often Loss Events Occur} \times \text{How Much Each Event Costs}
+\]
+
+OpenFAIR describes the risk as a chain of measurable factors. The analysis begins by defining a risk scenario, which includes the asset and the threat actors. Risk is initially divided into \textbf{Threat Event Frequency (TEF)} and \textbf{Loss Magnitudes (Primary LM and Seconday LM)}.
+
+\subsubsection{Threat Event Frequency}
+
+The Threat Event Frequency represents how often threat actors are expected to start attacks against the asset and it is computed as the product of \textit{Contact Frequency} (how often the threat actor interacts with the asset) and \textit{Probability of Action} (the probability that the actor's action will end in an harmful action):
+
+\[
+\text{TEF} = \text{Contact Frequency} \times \text{Probability of Action}.
+\]
+
+Not all threat events result in loss. For this reason, OpenFAIR introduces the concept of Vulnerability as the probability that a threat action will result in a loss event and it is computed by comparing the Threat Capability and the Resistance Strength. Threat Capability represents the skill level of the actor and Resistance Strength is a value which reflects the quality of the defenses implemented to protect the asset. In this laboratory, the Vulnerability is computed with the following formula:
+
+\[
+\text{Vulnerability} = \text{Threat Capability} \times (1 - \text{Resistance Strenght}),
+\]
+
+By combining TEF with Vulnerability, the model computes the \textbf{Loss Event Frequency (LEF)}, indicating the expected number of successful events per year:
+
+\[
+\text{LEF} = \text{TEF} \times \text{Vulnerability}.
+\]
+
+\subsubsection{Loss Magnitudes}
+
+Loss Magnitudes are divided into two main categories in OpenFAIR. \textbf{Primary Loss Magnitude (PLM)} includes direct financial costs such as response, recovery and productivity losses and \textbf{Secondary Loss Magnitude (SLM)} representing the cost of the consequences such as regulatory fines, legal costs and reputational damage. The total loss magnitude is expressed as the sum of its components:
+
+\[
+\text{Total Loss Magnitude} = \text{Primary Loss} + \text{Secondary Loss}.
+\]
+
+\subsubsection{Annual Loss Expectancy}
+
+The \textbf{Annual Loss Expectancy (ALE)} is finally calculated as the product of Loss Event Frequency and Total Loss Magnitude:
+
+\[
+\text{ALE} = \text{Loss Event Frequency} \times \text{Total Loss Magnitude}.
+\]
+
+The result is a quantitative indicator and it is composed by components estimated from real data. The result describes in a single risk value threat activity, control effectiveness and financial impact.
+
+\subsection{Monte Carlo Simulation}
+
+OpenFAIR analysis includes a Monte Carlo simulation to address the uncertainty that could exist in model inputs, because they often are single-value estimations of variables. In a Monte Carlo simulation, probability distributions are used to perform thousands of iterations, randomly sampling from each distribution and calculating a new ALE for each sampled input value. The output is not a single ALE value as before, but a full probability distribution of annual losses.
+
+Having a probability distribution as result helps to evaluate the probability of exceeding the financial thresholds (e.g. the likelihood of having the annual losses exceeding 1M $\text{\euro}$) and quantify the variability between best-case and worst-case outcomes. In addition, risk exposure can be compared with insurance limits and with the risk appetite of the company. Finally, it permits an evaluation of the financial benefits of security investments.
+

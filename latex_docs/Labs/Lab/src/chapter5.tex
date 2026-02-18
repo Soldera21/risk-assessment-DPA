@@ -1,0 +1,261 @@
+\chapter{Guided Analysis}
+
+Analyse the scenario following the two standards.
+
+\section{NIST 800-30 Analysis}
+
+From the second page of the tool we can start with the NIST 800-30 risk assessment analysis of the proposed scenario.
+
+The "Step 0" of the NIST risk assessment is to collect all the information to give as input to the process. Follows an explanation of all the matrices reported in Appendix to derive all the inputs. In general they are intended to be interpreted as a model where every Tier gives contributions in a different way (left column) to the risk assessment done at every Tier following the tables (right column).
+\begin{itemize}
+    \item Table \ref{fig:nist_threat_source} suggests where to look and which information to look for when identifying threat sources.
+    \item Given the list of sources from the previous step using Table \ref{fig:nist_threat_event} we can identify all the threat events linked to those sources.
+    \item Table \ref{fig:nist_vuln} provides guidance to identify vulnerabilities and their predisposing conditions.
+    \item From Table \ref{fig:nist_risk_input} we can find information about inputs to the risk determination including considerations for uncertainty of the result and the possibility to create a custom matrix for final risk determination.
+    \item Table \ref{fig:nist_likelihood_input} helps determining likelihood of the events causing impact, including the creation of custom methodologies to derive the final level.
+    \item Table \ref{fig:nist_impact_input} guides the user in assessing the final impact of the event when it occurs. In this case the table can help in creation of custom methodologies to derive the final level too.
+\end{itemize}
+In a real world scenario where we have to clearly define all the possible threats and vulnerabilities these steps are done manually. In this laboratory we can skip the "Step 0" since the particular event to analyse is already provided with the scenario description and all the methodologies to determine the impact, likelihood and risk levels are the default ones described in the NIST 800-30 official document.
+
+\subsection{Step 1: Preparation}
+
+To prepare for the risk assessment, we need to get the previous identified input and identify the information that the assessment is intended to produce, the decisions the assessment is intended to support, the scope of the risk assessment in terms of applicability by the management body, time frame supported and technology considerations, the specific assumptions and constraints that support the risk assessment, the sources of threats and vulnerabilities, the risk model and the approach to be used in the risk assessment.
+
+\subsection{Step 2: Conduct the Assessment}
+
+After completing the initial step, the next phase involves identifying additional key factors based on the provided scenario. This includes recognizing and characterizing threat sources, taking into account their capability, intent and targeting characteristics in the case of adversarial threats, as well as the range of possible effects for non-adversarial threats. It is also necessary to identify potential threat events, assess their relevance and determine which threat sources could initiate them. Furthermore, vulnerabilities and predisposing conditions must be analyzed to understand how they influence the likelihood that these threat events will result in adverse impacts. Based on the information gathered, the final step consists of determining the likelihood, impact and overall risk level. Since the NIST framework relies on qualitative ratings for likelihood and impact, the resulting risk level is also qualitative and is derived from both defined criteria and the evaluator's judgment. Tables from the appendix could help spotting all this information in a more systematic way.
+
+\subsubsection{Step 2.1: Determine Likelihood}
+We can derive the likelihood in two ways: the empirical context can be used or from standardized occurrence rates. The probability of a threat event happening can be derived from analysis of historical data of the specific environment or using some benchmarks.
+
+In NIST we have two factors that are composing the overall likelihood: likelihood of initiation and of success. In our scenario these are the number of attempts per year and the click rate. These values are set to $130$ attempts/year and $2\%$ of click rate. To map these numerical value in a scale composed by "Very Low", "Low", "Moderate", "High", "Very High" we can use the tables provided by NIST 800-30. We can use Table \ref{fig:nist_like_adv} for an adversarial event or Table \ref{fig:nist_like_nonadv} for a non-adversarial event to find the \textit{Likelihood of Initiation}. Then we can determine the \textit{Likelihood of Success} from Table \ref{fig:nist_like_conversion}. The final likelihood is derived automatically in the tool following Table \ref{fig:nist_like_calc} that combines the two previous values.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/nist_like_adv.png}
+    \caption{NIST Likelihood for Adversarial Events}
+    \label{fig:nist_like_adv}
+\end{figure}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/nist_like_nonadv.png}
+    \caption{NIST Likelihood for Non-Adversarial Events}
+    \label{fig:nist_like_nonadv}
+\end{figure}
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/nist_like_conversion.png}
+    \caption{NIST Likelihood of Success}
+    \label{fig:nist_like_conversion}
+\end{figure}
+
+\subsubsection{Step 2.2: Determine Impact}
+
+Now we have to determine which is the impact of the event. This is not a single value, but it is the combination of multiple considerations. We have to determine the harm to \textbf{Operations}, \textbf{Assets}, \textbf{Individuals}, \textbf{Other Organizations} and the \textbf{Nation}. Each of these is derived using Table \ref{fig:nist_impact_levels}. The final Impact level is the maximum level among these five.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/nist_impact_levels.png}
+    \caption{NIST Impact Determination}
+    \label{fig:nist_impact_levels}
+\end{figure}
+
+\subsubsection{Step 2.3: Risk Determination}
+
+The final step of the assessment is to calculate the risk level. To do this we use the overall Likelihood and Impact levels. They are used in a table like Table \ref{fig:nist_risk_calc} to get the resulting level of risk. The table in this document is the same used in the tool and it is the default one from NIST 800-30. The evaluator can use also here a custom table based on necessities. Using the result of this analysis the company can decide which is the best treatment (mitigate, avoid, transfer or accept) for the risk.
+
+\subsection{Step 3: Communicating Risk}
+
+Now we want to ensure that the decision makers across the organization have the appropriate risk information to support risk decisions. To do this we have to communicate results to organizational decision makers to support response decisions and share all the information about the risk produced during the risk assessment with the appropriate organizational personnel to let them able to take decisions.
+
+\subsection{Step 4: Maintaining Risk}
+
+The result of the risk assessment is then used in the wider risk management process. After the assessment is completed, it is important to keep the risk information up to date through continuous monitoring and periodic reassessments. The key activities of this step include continuously monitor the risk factors that contribute to changes in risk to operations, assets, individuals, other organizations or the Nation. Finally we have to update existing risk assessment with the results of this continuous monitoring. This process needs to be rescheduled periodically.
+
+
+\ifimportant %\todo{da compilare solo con flag attivata}
+
+\subsection{NIST Solution Reference} 
+
+Now that the NIST analysis is finished we can review the reference solution. We will give an explanation of every choice that we consider the most appropriate based on the scenario we are proposing.
+
+To determine the \textbf{Likelihood of Initiation} we have to use Table \ref{fig:nist_like_adv} since this is an adversarial attack and using the value of attempts per year as a Semi-Quantitative value we can place this scenario in the \textbf{Moderate} level. For the \textbf{Likelihood of Success} using Table \ref{fig:nist_like_conversion} we can say that the event is high likely to happen because a $2\%$ click rate with $130$ attempts/year results in a couple of incidents occurring; in this case the optimal value is \textbf{High}. The final value for the Likelihood is \textbf{Moderate}.
+
+Follows a list of all the appropriate value to determine the ideal Impact value and the reasons of this choice:
+\begin{itemize}
+    \item \textbf{Harm to Operations:} due to 5 days of complete operational downtime, ERP system failure and $\text{\euro}$164k/day productivity loss the level is \textbf{Very High}; the damage is very important.
+    \item \textbf{Harm to Assets:} the presence of encrypted data, potential data exfiltration, $\text{\euro}$50k of hardware replacement and $\text{\euro}$120k of ERP restoration create a \textbf{High} level.
+    \item \textbf{Harm to Individuals:} here the level should be \textbf{Moderate} because the data of employees could be breached but the impact on them is limited since we are not considering critical categories of data.
+    \item \textbf{Harm to Other Organizations:} there is a potential contract loss and a limited supply chain disruption; other companies are not deeply involved so the level should be \textbf{Moderate}.
+    \item \textbf{Harm to the Nation:} the company is not critical for the Nation since it is medium sized and it is not involved in critical operations. The level here is \textbf{Very Low}.
+\end{itemize}
+The final overall level for Impact is \textbf{Very High} according to the maximum value in the previous categories.
+
+The intersection of Moderate Likelihood and Very High Impact places the organization in the \textbf{High Risk} category, making it unacceptable. The organization's weak controls that are causing high success rate are the key variable that can be manipulated to lower this risk in the future.
+
+\paragraph{Q1. Who should be the PRIMARY audience for a risk assessment report?} In Step 3 the quiz is asking who is the primary audience for the produced report in output of the risk assessment. The solution is "Decision makers who can authorize risk responses" because we have to motivate the budget we ask to respond to risk and get advice from the organizational board when needed. This is done if the final risk is not negligible and an action is required. In general cyber risk mitigation expenses are quiet large and require special authorization.
+
+\paragraph{Q2. What is the MAIN reason for continuously monitoring and updating risk assessments?} In Step 4 we ask what is the main reason because continuous monitoring is applied. The correct answer is "Because threat landscape and organizational context change over time". New vulnerabilities and threats can be discovered and the dynamic nature of an organization can attract new adversaries. This cyclic process can mitigate new risks emerging over time.
+
+\fi
+
+\section{OpenFAIR Analysis}
+
+The third page of the tool assess the risk following the OpenFAIR methodology. Numerical inputs must be derived from the scenario description and inserted into the tool components.
+
+\subsection{Threat Event Frequency (TEF) Computation}
+
+To compute the TEF, the following parameters are needed: 
+
+\begin{itemize}
+    \item \textbf{Contact Frequency (CF):} Represents the expected number of phishing attempts per year targeting the organization;
+    
+    \item \textbf{Probability of Action (PoA):} Indicates the probability (in percentage) that a phishing attempt results in a successful compromise.
+\end{itemize}
+
+TEF is computed as:
+\[
+\text{TEF} = \text{CF} \times \text{PoA}.
+\]
+
+To estimate \textbf{Vulnerability}, two values should be defined:
+
+\begin{itemize}
+    \item \textbf{Threat Capability (TCap):} A percentage value that represents an estimation of skill level and resources of the attacker. Indicators in the threat profile should used to assign this value (e.g. automation, ransomware-as-a-service model, use of advanced exploits).
+    \item \textbf{Resistance Strength (RS):} A measure of the efficiency of the defenses of the organization evaluated considering existing security controls and identified weaknesses.
+\end{itemize}
+
+Vulnerability is then calculated as:
+\[
+\text{Vulnerability} = \text{TCap} \times (1 - \text{RS}).
+\]
+
+The \textbf{Loss Event Frequency (LEF)} can be now computed as:
+\[
+\text{LEF} = \text{TEF} \times \text{Vulnerability}.
+\]
+
+\subsection{Loss Magnitude Computation}
+
+The Loss Magnitude is computed from the financial impact of each relevant loss category reported in the scenario. Particular attention should be paid to values that require percentage calculations (e.g. contract attrition probability or insurance coverage adjustments).
+
+The tool displays the different types of losses for the single event using a bar plot that distinguishes among primary and secondary losses. This visualization supports a clear visualization of which components contribute the most to the total loss.
+
+\subsection{Annual Loss Expectancy and Monte Carlo Simulation}
+
+The Annual Loss Expectancy (ALE) is obtained as:
+
+\[
+\text{ALE} = \text{LEF} \times \text{Loss Magnitude}.
+\]
+
+The Monte Carlo simulation generates a distribution of possible annual losses, instead of relying on a single deterministic value as we have seen before. The simulation is defined by three parameters:
+
+\begin{itemize}
+    \item \textbf{Iterations:} Number of simulated scenarios. A higher number increases statistical stability.
+    \item \textbf{Volatility (LEF \& Loss Magnitude):} Represents the uncertainty in frequency and magnitude of the event. A value of 0\% means deterministic results and higher values increase the unpredictability.
+    \item \textbf{Seed:} A fixed number ensuring reproducibility of results across runs.
+\end{itemize}
+
+The simulation outputs key statistical indicators such as mean, median, and percentiles, which show the dispersion and the tail risk of the distribution. In general the tail risk is the occurrence of a rare event, usually at the far end of a distribution.
+
+\subsection{Graphical Outputs}
+
+The following graphs are generated:
+\begin{itemize}
+    \item \textbf{ALE Distribution Plot:} Displays the distribution of annual losses obtained through the simulation and highlighting the variability. The actual outcomes could deviate from the average.
+    \item \textbf{Loss Exceedance Curve:} Shows the probability of losses exceeding specific monetary thresholds. This plot is useful for analyzing tail risk and assessing if insurance contract is adequate.
+    \item \textbf{ALE Heatmap:} Illustrates how ALE changes when the Contact Frequency and the Probability of Action change simultaneously, identifying the variables with the greatest influence on the overall risk.
+\end{itemize}
+
+\paragraph{What-If Analysis}
+
+The What-If section allows to study how the final results improve or decrease along with the parameters:
+
+\begin{itemize}
+    \item \textbf{Contact Frequency:} It simulates variations in attack volume.
+    \item \textbf{Probability of Action:} It reflects improvements or aggravation in defensive effectiveness (e.g. security awareness training or control failures).
+\end{itemize}
+
+Two complementary graphs support the results:
+\begin{itemize}
+    \item \textbf{Scatter Plot for Risk Position:} The horizontal axis represents impact and the vertical axis represents frequency. Moving left reduces impact and moving downward reduces frequency.
+    \item \textbf{Bar Chart for Financial Weight:} Displays the resulting ALE and comparison of financial exposure in different scenarios.
+\end{itemize}
+
+These plots show how the targeted control improvements can reduce frequency or impact, and at the same time decreasing the total financial exposure.
+
+
+\ifimportant %\todo{da compilare solo con flag attivata}
+
+\subsection{OpenFAIR Solution Reference} 
+
+\subsubsection*{Part 1 - Loss Event Frequency (LEF)}
+
+Persistent campaigns consist on approximately 2-3 phishing attempts per week. A conservative worst-case estimate for the Contact Frequency of \textbf{130 attempts per year} is adopted. Probability of Action is given by internal testing, which indicates that approximately 2\% of attempts succeed.
+
+Threat Event Frequency is calculated as:
+
+\[
+\text{TEF} = \text{CF} \times \text{PoA} = 130 \times 0.02 = 2.60
+\]
+
+Given the presence of a Ransomware-as-a-Service group leveraging automation, 0-day exploits and broad campaigns, a TCap of \textbf{65\%} is assigned.
+The Resistance Strength is estimated equal to \textbf{15\%}, given the presence significant weaknesses as pending critical patches, exposed RDP services, legacy antivirus, absence of an incident response plan and untested backup restoration procedures. Limited strengths are basic firewall rules, limited logging and basic spam filtering.
+
+Vulnerability is calculated as:
+\[
+\text{Vulnerability} = \text{TCap} \times (1 - \text{RS}) = 0.65 \times (1 - 0.15) = 0.5525 \approx 0.55
+\]
+
+Loss Event Frequency is derived as:
+\[
+\text{LEF} = \text{TEF} \times \text{Vulnerability} = 2.60 \times 0.5525 = 1.44 \text{ events per year}
+\]
+
+This means that we expect three successful ransomware events every two years.
+
+\subsubsection*{Part 2 - Loss Magnitude (LM)}
+
+\paragraph{Primary Losses.}
+
+\begin{itemize}
+    \item \textbf{Productivity Loss:} 820,000 $\text{\euro}$ (5 days of downtime at 164,000 $\text{\euro}$ per day).
+    \item \textbf{Response Costs:} 150,000 $\text{\euro}$ (forensics 60,000 $\text{\euro}$, incident response consultants 50,000 $\text{\euro}$ and legal 40,000 $\text{\euro}$).
+    \item \textbf{Recovery and Replacement:} 200,000 $\text{\euro}$ (ERP restoration 120,000 $\text{\euro}$, hardware 50,000 $\text{\euro}$ and emergency licenses 30,000 $\text{\euro}$).
+    \item \textbf{Competitive Loss:} 420,000 $\text{\euro}$ (single 2.8M $\text{\euro}$ contract x 15\% cancellation risk).
+\end{itemize}
+
+\[
+\textbf{Primary Subtotal} = 1,590,000 \space \text{\euro}
+\]
+
+\paragraph{Secondary Losses.}
+
+\begin{itemize}
+    \item \textbf{Fines and Judgements:} 250,000 $\text{\euro}$ (GDPR penalty and settlements).
+    \item \textbf{Reputational Damage:} 190,000 $\text{\euro}$ (4.5\% abandon rate and public relation cost).
+    \item \textbf{Insurance Coverage:} 214,000 $\text{\euro}$ (60\% of secondary losses minus 50,000 $\text{\euro}$ retention).
+\end{itemize}
+
+\[
+\textbf{Secondary Subtotal (Net)} = 226,000 \text{\euro}
+\]
+
+\paragraph{Total Loss Magnitude per Event.}
+
+\[
+\text{Total Loss Magnitude} = \text{Primary} + \text{Secondary} = 1,590,000 \text{\euro} + 226,000 \text{\euro} = 1,816,000 \text{\euro}
+\]
+
+\subsubsection*{Part 3 - Annual Loss Expectancy (ALE)}
+
+Annual Loss Expectancy is calculated as:
+
+\[
+\text{ALE} = \text{LEF} \times \text{Total Loss Magnitude} = 1.44 \times 1,816,000 \text{\euro} \approx 2,608,684 \text{\euro}
+\]
+
+The resulting annualized loss of approximately 2.6M $\text{\euro}$ represents more than 6\% of yearly revenue. From a financial perspective, immediate remediation and control strengthening are economically justified.
+
+\fi

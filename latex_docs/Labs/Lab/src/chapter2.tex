@@ -1,0 +1,44 @@
+\chapter{Initial Setup}
+
+For this laboratory activity we created an interactive Streamlit tool. The students have to follow the path to determine the risk following NIST 800-30 Rev1 and OpenFAIR frameworks.
+
+Students can run the tool in their personal machines or using a CrownLabs machine with VNC GUI. The only prerequisite is to have Python supporting virtual environments installed (version 3.3 or more) and an internet connection to download dependencies.
+
+\section{Accessing the remote VM [Optional]}
+Students can use a VM with GUI hosted on CrownLabs to run the tool and interact with it. Access to the VM happens using VNC through the personal browser. The VM to be used is named \textit{Data protection, Privacy and Anonymity: Risk Assessment} within the \textit{"Data Protection, Privacy and Anonymity}" workspace.
+
+\section{Running the tool}
+To launch the tool we need to open a Terminal in the root directory of the project. Then we have to initialize the virtual environment:
+\begin{tcolorbox}[colback=gray!10!white, colframe=gray!75!black, title=venv initialization]
+{ \small
+\begin{verbatim}
+$ python3 -m venv venv
+\end{verbatim}
+}
+\end{tcolorbox}
+Then students have to start the virtual environment just created:
+\begin{tcolorbox}[colback=gray!10!white, colframe=gray!75!black, title=Start venv]
+{ \small
+\begin{verbatim}
+$ source venv/bin/activate
+\end{verbatim}
+}
+\end{tcolorbox}
+Before running the tool the installation of all the dependencies is needed. They are already provided in \texttt{requirements.txt}.
+\begin{tcolorbox}[colback=gray!10!white, colframe=gray!75!black, title=Install dependencies]
+{ \small
+\begin{verbatim}
+$ pip install -r requirements.txt
+\end{verbatim}
+}
+\end{tcolorbox}
+Finally we can run the tool using Streamlit:
+\begin{tcolorbox}[colback=gray!10!white, colframe=gray!75!black, title=Run the tool]
+{ \small
+\begin{verbatim}
+$ streamlit run dashboard.py
+\end{verbatim}
+}
+\end{tcolorbox}
+A browser page will open to use the tool. In case this is not happening it is sufficient to navigate to \texttt{http://localhost:8501/} from the same machine. Now students can interact navigating all the pages of the tool. The risk assessment procedures are guided using this document from Chapter 4. In Chapter 3 students can find a theoretical overview of the risk assessment in general and of the frameworks we will use. They will find the overview of the scenario, then going through the two risk assessment frameworks and finally to the results and comparison.
+

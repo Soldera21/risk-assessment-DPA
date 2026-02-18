@@ -1,0 +1,77 @@
+\chapter{Results Comparison}
+
+The final section provides a comparison between the assessment performed using NIST SP 800-30 Rev1 and the one with OpenFAIR, highlighting the differences between qualitative and quantitative risk evaluation. The objective is to show how ordinal models based on categorical scales, like likelihood and impact, differ from financially driven models that estimate the risk from the monetary point of view.
+
+\section{Frameworks Comparison}
+
+On the left we can find the NIST risk assessment that results in a risk level from the values of Likelihood and Impact. It is represented in a $5 \times 5$ matrix, colored to immediately show priorities. We can use the resulting value to justify risk treatment (mitigation, acceptance, transfer or avoidance). At the same time only the ALE value from OpenFAIR can justify the budget allocation choices in a more objective way.
+
+On the right, the OpenFAIR results provide a quantification of risk through the ALE, which provides a more granular result by calculating the risk as a percentage of the annual turnover. If the Monte Carlo simulation has been run, the tool shows the probability distribution of losses, highlighting variability and uncertainty rather than a single deterministic value. In particular, the 95th percentile represents the Tail Risk, which indicates that there is only a $5\%$ probability that annual losses will exceed the displayed threshold; this means that extreme but plausible scenarios may exceed the insurance limits or the company's risk appetite thresholds. By observing the ALE relative to turnover, the users can assess if their qualitative "feeling" of risk aligns with the mathematical and economical reality of business data.
+
+\section{Coherence Check} \label{coherence-check}
+
+This section evaluates the alignment and the consistency between the qualitative and the quantitative results. To enable this comparison, the tool translates the qualitative NIST risk level into a numerical score:
+\[
+\text{Very Low}=0, \quad
+\text{Low}=1, \quad
+\text{Moderate}=2, \quad
+\text{High}=3, \quad
+\text{Very High}=4.
+\]
+
+The OpenFAIR result is then converted into a comparable score by evaluating the ALE as a percentage of annual turnover; threshold bands are defined to reflect increasing financial materiality:
+\[
+\begin{aligned}
+<0.1\% &\rightarrow 0 \\
+0.1\%-1\% &\rightarrow 1 \\
+1\%-3\% &\rightarrow 2 \\
+3\%-7\% &\rightarrow 3 \\
+>7\% &\rightarrow 4
+\end{aligned}
+\]
+
+It is important to clarify that, in this fictitious scenario, the thresholds used to convert the ALE into a 0--4 score are not derived from any formal standard. In professional risk management, the thresholds are specific for an organization. The selected intervals represent a reasonable severity scale, from the range below 0.1\% to a significant exposure, above 7\%.
+
+The tool computes the difference between the two scores and the results are divided into three possible scenarios:
+
+\begin{itemize}
+    \item \textbf{Perfect Alignment:} The NIST assessment is economically coherent with the quantified exposure.
+    
+    \item \textbf{Overestimation:} The NIST rating is higher than the financial exposure, meaning that the qualitative perception is more conservative than the quantified economic impact. Although it does not necessarily imply that one result is correct and the other is wrong, this indicates a gap in the inputs of the two scenarios, and it should be checked and verified.
+    
+    \item \textbf{Underestimation:} The qualitative rating is lower than the financial impact. This scenario highlights a common cognitive bias: risk is often perceived as moderate, but when it is translated into monetary terms, it represent a great percentage of turnover.
+\end{itemize}
+
+By highlighting inconsistencies, this section encourages users to re-examine their assumptions regarding likelihood, impact, and business materiality. Aligning the perception with an objective financial impact is essential for taking concrete strategic decision and perform a reasonable resource allocation.
+
+
+\ifimportant %\todo{da compilare solo con flag attivata}
+
+\section{Comparison Results}
+
+On the left, the NIST 800-30 assessment reports a \textbf{High} qualitative risk level derived from the combination of a \textbf{Moderate} Likelihood and a \textbf{Very High} Impact.
+
+On the right, the risk of the annual turnover is observed at $\sim6.21\%$. The 95th percentile represents that there is only a $5\%$ probability that annual losses will exceed the 2,891,571 $\text{\euro}$ threshold.
+
+\subsection{Questions Solution}
+
+\paragraph{Q1. Does your NIST risk level truly reflect the financial weight of the ALE? If the ALE represents more than 3\% of turnover, can 'Moderate' still be justified? }
+With an ALE equal to 6\% of annual turnover, a \textit{Moderate} risk rating is inconsistent with the financial exposure identified. If the ALE is more than 3\% of turnover, the scenario should be classified as \emph{High} or \emph{Very High} risk category. Refer to the \autoref{coherence-check}.
+
+\paragraph{Q2. Select the statement that best explains the danger of relying only on the ALE when the insurance cap is 500k euro}
+Correct answer: \emph{"Focusing only on the average hides tail events that exceed the 500,000 $\text{\euro}$ limit."}  
+Relying only on the mean (ALE) is misleading, because also high-percentile outcomes should be considered in the analysis. ALE is a mean value which, by definition, hides the variance and the "worst-case" scenarios found in the distribution's tail.
+
+\paragraph{Q3. Which message convinces the CFO to allocate 150k for security controls?}
+Correct answer: \emph{"Present the ALE, the 95th percentile and the predicted risk reduction to bind economic investments and outcomes."}  
+Executives can work better with the expected and concrete benefits of investments, so presenting expected loss and tail risk allows informed decision-making.
+
+\paragraph{Q4. Select one mitigation that target LEF and one mitigation for Loss Magnitude. How would you measure their effectiveness to show the risk reduction to the board?}
+\begin{itemize}
+    \item mitigate loss magnitude means to reduce one of the cost categories, e.g. implement backup recovery to reduce data recovery costs;
+    \item mitigate the LEF means to reduce successful intrusions, e.g. by implementing an EDR;
+    \item effectiveness can be shown by calculating the new ALE, and it can be simulated by using a What-If scenario, to show the Board how much financial exposure is mitigated compared to the baseline.
+\end{itemize}
+
+\fi %\todo{da compilare solo con flag attivata}
+

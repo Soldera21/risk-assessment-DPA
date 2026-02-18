@@ -1,0 +1,153 @@
+{
+    "title": "Ransomware Attack on Business-Critical Application",
+    "company_descr": "Medium-sized Italian manufacturing company of Industrial Components.",
+    "details": {
+        "employees": 220,
+        "annual_revenue": 42000000,
+        "working_days_per_year": 256,
+        "daily_production_value": 164000,
+        "critical_asset_name": "ERP System (On-premise)",
+        "recovery_time_estimate": "14 days (based on dwell time + restoration)",
+        "sensitive_data_subjects": 500
+    },
+    "criticality_details": [
+        "Coordinates **3 production lines** operating 24/5.",
+        "Manages contracts with **15 key customers** in the automotive and aerospace sectors.",
+        "Processes **GDPR-sensitive data** of the internal personnel and business clients.",
+        "Contains **Intellectual Property** of the production processes."
+    ],
+    "technical_vulnerabilities": [
+        {
+            "name": "Patching",
+            "description": "Critical patches not applied for 6 months (CVEs with CVSS 8.5+)."
+        },
+        {
+            "name": "Access",
+            "description": "Internet-exposed RDP for remote support."
+        },
+        {
+            "name": "Network",
+            "description": "Insufficient segmentation (ERP reachable from user workstations)."
+        },
+        {
+            "name": "Incident Response",
+            "description": "No formal Incident Response plan or security operations team."
+        }
+    ],
+    "organizational_vulnerabilities": [
+        {
+            "name": "Untrained personnel",
+            "description": "Rare phishing simulations and absence of security awareness training. An initial phishing test revealed that roughly 2% of attempts result in a successful credential harvest or payload execution."
+        }
+    ],
+    "existing_controls": [
+        {
+            "name": "Email Security",
+            "description": "Basic spam filtering, absence of advanced anti-phishing or sandboxing capabilities."
+        },
+        {
+            "name": "Endpoint Protection",
+            "description": "Legacy signature-based antivirus, no EDR (Endpoint Detection and Response) solution."
+        },
+        {
+            "name": "Network Monitoring",
+            "description": "Basic firewall rules, limited logging, no SIEM or active threat detection."
+        },
+        {
+            "name": "Backup",
+            "description": "Limited incremental backups and restore procedures never tested."
+        },
+        {
+            "name": "Cyber Insurance",
+            "description": "SME-tier policy with €500,000 coverage limit and €50,000 deductible. Covers 60% of secondary losses (fines, legal costs). Primary operational losses are not covered."
+        }
+    ],
+    "impact_assessment": {
+        "productivity_loss": "ERP downtime halts all 3 production lines. Each day of downtime costs approximately €164,000 in lost production. Estimates use 5 days of effective production loss.",
+        "response_costs": "Estimated as the sum of external cyber forensics team (€60,000), incident response consultants for containment and remediation (€50,000) and legal counsel for breach notification and regulatory compliance (€40,000).",
+        "recovery_costs": "Estimated as the sum of ERP system rebuild and data restoration from untested backups (€120,000), replacement of compromised servers and hardware (€50,000), emergency software licenses and security patches (€30,000).",
+        "competitive_impact": "Specifically, 2 large automotive contracts (worth €2.8M each) are affected by the production halt. While one client has a long-standing partnership and is expected to tolerate the delay, the second client has a stricter SLA and is considered 'at-risk', with a 15% estimated probability of contract cancellation.",
+        "regulatory_fines": "GDPR breach affecting approximately 500 data subjects. Estimated as the sum of €200,000 administrative penalty, plus €50,000 for legal settlements with affected parties.",
+        "reputational_damage": "Estimated €190,000 total, based on 4.5% realized churn (€189k) plus PR/communication costs."
+    },
+    "threat_actor": "Ransomware-as-a-Service (RaaS) Group targeting Italian Small and Medium Enterprises.",
+    "threat_event": "Phishing attack with a ransomware payload.",
+    "threat_profile": [
+        {
+            "name": "Source",
+            "description": "Adversarial."
+        },
+        {
+            "name": "Capability",
+            "description": "High (they use automation, 0-day or known exploits and large-scale campaigns)."
+        },
+        {
+            "name": "Intent",
+            "description": "Financial gain."
+        },
+        {
+            "name": "Tactics",
+            "description": "Reconnaissance via LinkedIn, phishing against employees."
+        },
+        {
+            "name": "Dwell Time",
+            "description": "Average 12 days before encryption."
+        },
+        {
+            "name": "Ransom Demand",
+            "description": "Typically 2-5% of annual revenue."
+        },
+        {
+            "name": "Targeting",
+            "description": "Persistent attacks with 2-3 phishing attempts per week (approx 130/year) through automated campaigns."
+        }
+    ],
+    "parameters": {
+        "freq_attempts": 130,
+        "click_rate": 2
+    },
+    "nist_parameters": {
+        
+    },
+    "openfair_parameters": {
+        
+    },
+    "questions": [
+        {
+            "title": "Quantitative vs. Qualitative Risk Assessment",
+            "description": "Does your NIST risk level truly reflect the financial weight of the ALE? If the ALE represents more than 3% of turnover, can 'Moderate' still be justified?",
+            "type": "text"
+        },
+        {
+            "title": "Tail Risk & Insurance Adequacy",
+            "description": "Select the statement that best explains the danger of relying only on the ALE when the insurance cap is €500k.",
+            "type": "options",
+            "options": [
+                "Nothing changes: the average loss is sufficient to size the policy.",
+                "Focusing only on the average hides tail events that exceed the €500k limit.",
+                "Insurance automatically scales to the 95th percentile in worst-case years."
+            ],
+            "correct": "Focusing only on the average hides tail events that exceed the €500k limit.",
+            "correct_text": "Correct: the tail of the distribution can surpass the policy limit, leaving uncovered losses.",
+            "wrong_text": "Not quite. The real issue is that the tail losses can extend well beyond €500k, so the average alone is misleading."
+        },
+        {
+            "title": "Executive Communication",
+            "description": "Which message convinces the CFO to allocate €150k for security controls?",
+            "type": "options",
+            "options": [
+                "Present the ALE, the 95th percentile, and the projected risk reduction from controls to connect euros with outcomes.",
+                "List the number of missing patches and CVEs identified during scanning.",
+                "Share only the qualitative NIST label because it is simple to understand."
+            ],
+            "correct": "Present the ALE, the 95th percentile, and the projected risk reduction from controls to connect euros with outcomes.",
+            "correct_text": "Exactly: executives respond to quantified loss exposure and the expected benefit of investments.",
+            "wrong_text": "Consider how to translate cyber risk into financial language and show the benefit of controls."
+        },
+        {
+            "title": "Control Strategy Design",
+            "description": "Select one mitigation that target LEF and one mitigation for Loss Magnitude. How would you measure their effectiveness to show the risk reduction to the board?",
+            "type": "text"
+        }
+    ]
+}

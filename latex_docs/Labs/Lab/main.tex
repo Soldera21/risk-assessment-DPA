@@ -1,0 +1,67 @@
+\documentclass[exercise]{../../Other/netgroup_didattica}
+
+\newif\ifimportant
+\importanttrue % or \importantfalse or \importanttrue
+
+\PassOptionsToPackage{hyphens}{url}
+% Include most common packages and macros that are needed in all files
+\input{../../Other/netgroup-common-packages.tex}
+% Include the packages and macros that are required to include code listings
+\input{../../Other/netgroup-code-listings.tex}
+% Set the listings style to be used globally
+\lstset{style=bash}
+
+\newcommand{\todo}{\textcolor{red}{[TODO]:~}}
+\usepackage{amsmath}
+\usepackage{eurosym}
+\usepackage{float}
+
+\usepackage[backend=biber, style=numeric]{biblatex}
+\addbibresource{biblio.bib}
+
+\def\thetitle{Risk Assessment Lab}
+
+\title{\thetitle}
+\author{\theauthor}
+\logo{images/logo.jpg}
+\course{Data Protection, Privacy and Anonymity}
+
+% Customize the metadata inside the output PDF file
+\hypersetup{
+    pdftitle={\thetitle},
+    colorlinks=true,   % Ensure coloring is on
+    allcolors=black    % Force all links to black
+}
+
+% Create index
+\makeindex
+
+\begin{document}
+
+\maketitle
+\pagebreak
+
+% Standard license for Netgroup exercises
+\input{../../Other/netgroup-license.tex}
+
+\section*{Acknowledgments}
+Acknowledgment is due to all those who contributed to this document, in particular Bars Martina and Soldera Marco. Previous work includes the thesis by Coriale \cite{coriale2025}, which addresses related topics and provided useful background for this study.
+
+
+\clearpage
+\tableofcontents
+\pagebreak
+
+\input{./src/chapter1}
+\input{./src/chapter2}
+\input{./src/chapter3}
+\input{./src/chapter4}
+\input{./src/chapter5}
+\input{./src/chapter6}
+
+\pagebreak
+\printbibliography
+
+\input{./src/appendix}
+
+\end{document}
